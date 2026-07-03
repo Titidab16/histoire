@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Éditeur d'Histoires — Mystery Phone</title>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <div class="editor-wrapper">
+    <header class="editor-header">
+      <h1>🕵️ Éditeur d'Histoires — Mystery Phone</h1>
+      <p>Crée tes propres énigmes interactives sur téléphone</p>
+    </header>
+
+    <nav class="editor-nav">
+      <button class="btn btn-primary" id="newStoryBtn">➕ Créer une histoire</button>
+      <button class="btn btn-secondary" id="exportAllBtn">📥 Exporter (JSON)</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📤 Importer (JSON)</button>
+      <input type="file" id="importFile" accept=".json" style="display: none;">
+    </nav>
+
+    <main>
+      <div id="storyListContainer" class="story-list"></div>
+      <div id="editorContainer" class="editor-container"></div>
+    </main>
+  </div>
+
+  <!-- Scripts — ORDRE IMPORTANT -->
+  <script src="data.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

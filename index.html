@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mystery Phone — Enquête Interactive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="phone-frame">
+
+    <!-- ÉCRAN DE PIN -->
+    <div data-screen="pinScreen" class="phone-screen pin-screen">
+      <div class="phone-notch"></div>
+      <div class="lock-clock">09:41</div>
+      <div class="lock-date">Mardi 3 juillet</div>
+      <div class="lock-message">
+        <div class="lock-icon">🔒</div>
+        <h2 id="storyTitle">Téléphone verrouillé</h2>
+        <p>Entrez le code PIN pour déverrouiller</p>
+      </div>
+
+      <div class="pin-dots" id="pinDots">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+
+      <div class="pin-feedback" id="pinFeedback"></div>
+
+      <div class="numpad" id="numpad">
+        <button class="numpad-btn" onclick="pressDigit('1')">1</button>
+        <button class="numpad-btn" onclick="pressDigit('2')">2</button>
+        <button class="numpad-btn" onclick="pressDigit('3')">3</button>
+        <button class="numpad-btn" onclick="pressDigit('4')">4</button>
+        <button class="numpad-btn" onclick="pressDigit('5')">5</button>
+        <button class="numpad-btn" onclick="pressDigit('6')">6</button>
+        <button class="numpad-btn" onclick="pressDigit('7')">7</button>
+        <button class="numpad-btn" onclick="pressDigit('8')">8</button>
+        <button class="numpad-btn" onclick="pressDigit('9')">9</button>
+        <button class="numpad-btn action" onclick="togglePinHint()">Indice</button>
+        <button class="numpad-btn" onclick="pressDigit('0')">0</button>
+        <button class="numpad-btn action" onclick="pressDelete()">⌫</button>
+      </div>
+
+      <div id="pinHint" class="pin-hint-box hidden"></div>
+    </div>
+
+    <!-- ÉCRAN D'ACCUEIL -->
+    <div data-screen="homeScreen" class="phone-screen home-screen hidden">
+      <div class="phone-notch"></div>
+      <div class="status-bar">
+        <span>09:41</span>
+        <span class="status-icons">📶 📡 🔋</span>
+      </div>
+      <div class="home-content">
+        <div class="app-grid">
+          <div class="app-icon-wrap" onclick="openApp('messages')">
+            <div class="app-icon messages">💬</div>
+            <span>Messages</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('mail')">
+            <div class="app-icon mail">📧</div>
+            <span>Mail</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('notes')">
+            <div class="app-icon notes">📝</div>
+            <span>Notes</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('photos')">
+            <div class="app-icon photos">📷</div>
+            <span>Photos</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('calls')">
+            <div class="app-icon calls">📞</div>
+            <span>Appels</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('uber')">
+            <div class="app-icon uber">🚗</div>
+            <span>Trajets</span>
+          </div>
+          <div class="app-icon-wrap" onclick="openApp('suspects')">
+            <div class="app-icon suspects">🕵️</div>
+            <span>Suspects</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÉCRAN MESSAGES (liste de contacts) -->
+    <div data-screen="messagesScreen" class="phone-screen app-screen hidden">
+      <div class="phone-notch"></div>
+      <div class="app-header">
+        <button class="back-btn" onclick="goHome()">‹ Retour</button>
+        <h2>Messages</h2>
+      </div>
+      <div class="app-body">
+        <div class="contact-list" id="contactList"></div>
+      </div>
+    </div>
+
+    <!-- ÉCRAN CHAT (conversation) -->
+    <div data-screen="chatScreen" class="phone-screen app-screen hidden">
+      <div class="phone-notch"></div>
+      <div class="app-header">
+        <button class="back-btn" onclick="openApp('messages')">‹ Retour</button>
+        <h2 id="chatContactName">Contact</h2>
+      </div>
+      <div class="app-body chat-screen">
+        <div class="chat-messages" id="chatMessages"></div>
+      </div>
+    </div>
+
+    <!-- ÉCRAN MAIL -->
+    <div data-screen="mailScreen" class="phone-screen app-screen hidden">
+      <div class="phone-notch"></div>
+      <div class="app-header">
+        <button class="back-btn" onclick="goHome()">‹ Retour</button>
+        <h2>Mail</h2>
+      </div>
+      <div class="app-body">
+        <div class="list-container" id="mailList"></div>
+      </div>
+    </div>
+
+    <!-- ÉCRAN NOTES -->
+    <div data-screen="notesScreen" class="phone-screen app-screen hidden">
+      <div class="phone-notch"></div>
+      <div class="app-header">
+        <button class="back-btn" onclick="goHome()">‹ Retour</button>
+        <h2>Notes</h2>
+      </div>
+      <div class="app-body">
+        <div class="list-container" id="notesList"></div>
+      </div>
+    </div>
+
+    <!-- ÉCRAN PHOTOS -->
+    <div data-screen="photosScreen" class="phone-screen app-screen hidden">
+      <div class="phone-notch"></div>
+      <div class="app-header">
+        <button class="back-btn" onclick="goHome()">‹ Retour</button>
+        <h2>Photos</h2>
+      </div>
+      <div class="app-body">
+        <div class="photo-grid" id="photosList"></div>
+      </div>
+    </div>
+
+    <!-- ÉCRAN APPELS -->
+    <div data-screen="callsScreen" class="phone-screen app-screen hidden">
+      <div class="phone-notch"></div>
+      <div class="app-header">
+        <button class="back-btn" onclick="goHome()">‹ Retour</button>
+        <h2>Appels</h2>
+      </div>
+      <div class="app-body">
+        <div class="list-container" id="callsList"></div>
+      </div>
+    </div>
+
+    <!-- ÉCRAN UBER -->
+    <div data-screen="uberScreen" class="phone-screen app-screen hidden">
+      <div class="phone-notch"></div>
+      <div class="app-header">
+        <button class="back-btn" onclick="goHome()">‹ Retour</button>
+        <h2>Trajets</h2>
+      </div>
+      <div class="app-body">
+        <div class="list-container" id="uberList"></div>
+      </div>
+    </div>
+
+    <!-- ÉCRAN SUSPECTS -->
+    <div data-screen="suspectsScreen" class="phone-screen app-screen hidden">
+      <div class="phone-notch"></div>
+      <div class="app-header">
+        <button class="back-btn" onclick="goHome()">‹ Retour</button>
+        <h2>Suspects</h2>
+      </div>
+      <div class="app-body">
+        <div class="list-container" id="suspectsContainer"></div>
+      </div>
+      <div class="app-footer">
+        <button id="accuseBtn" class="btn btn-primary" style="display:none;width:100%;" onclick="accuseSuspect()">🚨 Accuser</button>
+      </div>
+    </div>
+
+  </div>
+<div style="text-align:center;padding:16px;">
+  <a href="editor.html" style="color:#8e8e93;font-size:12px;text-decoration:none;">⚙️ Ouvrir l'éditeur</a>
+</div>
+
+  <!-- Résolution (modal, hors du phone-frame) -->
+  <div id="resolutionContainer"></div>
+<div id="evidencePickerModal" class="modal-overlay">
+  <div class="modal-card">
+    <h3>🔍 À qui appartient cette preuve ?</h3>
+    <div id="evidencePickerList" class="evidence-picker-list"></div>
+    <button class="btn btn-ghost" onclick="closeEvidencePicker()">Annuler</button>
+  </div>
+</div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
